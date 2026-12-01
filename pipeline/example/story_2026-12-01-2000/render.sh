@@ -1,0 +1,5 @@
+B=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+N=3144; C=800
+for i in 0 1 2 3; do a=$((i*C)); b=$((a+C-1)); [ $b -gt $((N-1)) ] && b=$((N-1))
+ npx remotion render build Story out/c$i.mp4 --codec=h264 --crf=18 --muted --frames=$a-$b --browser-executable=$B --concurrency=2 > out/r$i.log 2>&1
+done; echo done > out/render.done
