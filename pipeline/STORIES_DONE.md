@@ -106,4 +106,4 @@
 - 2026-11-30 — Why Did Thousands Walk Away From Jesus? 'This is a hard saying' (John 6:22–71, bread of life, 'Will ye also go away?', Peter's answer) — DONE — TikTok 2026-11-30 20:00 ET
 - 2026-11-30 — Why Did John the Baptist Doubt Jesus From Prison? (Matthew 11:2–19 / Luke 7:18–35, 'Art thou he that should come?', Machaerus, 'greatest born of women') — DONE — TikTok 2026-12-01 13:00 ET
 - 2026-12-01 — Why Did Jesus Ask Peter 'Do You Love Me?' Three Times? (John 21:1–19, charcoal fire echoes John 18:18, agapao/phileo, 'Feed my sheep', Eusebius HE 3.1) — DONE — TikTok 2026-12-01 20:00 ET
-- 2026-12-01 — Why Did Moses and Elijah Show Up on the Mountain With Jesus? (Luke 9:28–36 / Matthew 17 / Mark 9, Transfiguration, 'spake of his decease' = exodos, three tents, the cloud 'Hear him') — IN PROGRESS — TikTok 2026-12-02 13:00 ET
+- 2026-12-01 — Why Did Moses and Elijah Show Up on the Mountain With Jesus? (Luke 9:28–36 / Matthew 17 / Mark 9, Transfiguration, 'spake of his decease' = exodos, three tents, the cloud 'Hear him'; art Tissot NT+OT, Doré, Roberts, From the Manger to the Cross 1912) — DONE — TikTok 2026-12-02 13:00 ET
