@@ -107,3 +107,5 @@
 - 2026-11-30 — Why Did John the Baptist Doubt Jesus From Prison? (Matthew 11:2–19 / Luke 7:18–35, 'Art thou he that should come?', Machaerus, 'greatest born of women') — DONE — TikTok 2026-12-01 13:00 ET
 - 2026-12-01 — Why Did Jesus Ask Peter 'Do You Love Me?' Three Times? (John 21:1–19, charcoal fire echoes John 18:18, agapao/phileo, 'Feed my sheep', Eusebius HE 3.1) — DONE — TikTok 2026-12-01 20:00 ET
 - 2026-12-01 — Why Did Moses and Elijah Show Up on the Mountain With Jesus? (Luke 9:28–36 / Matthew 17 / Mark 9, Transfiguration, 'spake of his decease' = exodos, three tents, the cloud 'Hear him'; art Tissot NT+OT, Doré, Roberts, From the Manger to the Cross 1912) — DONE — TikTok 2026-12-02 13:00 ET
+- 2026-12-02 — Why Did Nicodemus Visit Jesus Only at Night? (John 3, 7:50–52, 19:38–42) — IN PROGRESS
+- 2026-12-02 — Why Did Jesus Say 'I Came Not to Send Peace, But a Sword'? (Matthew 10:34–39 / Luke 12:49–53) — IN PROGRESS
