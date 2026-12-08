@@ -1,0 +1,50 @@
+{
+ "vo": {
+  "lines": [
+   "The Bible tells two different stories about how Judas died. One says he hanged himself. The other says his body burst open. Both are in your New Testament.",
+   "Matthew twenty-seven. After Jesus is condemned, Judas is seized with remorse. He carries thirty pieces of silver back to the chief priests. I have sinned in that I have betrayed the innocent blood.",
+   "Their answer is cold. What is that to us? See thou to that. Judas flings the silver into the temple, walks out, and hangs himself.",
+   "Now the priests have a problem. Blood money cannot go in the treasury. So they buy a potter's field, to bury strangers in. It has been called the field of blood to this day.",
+   "Now turn to Acts chapter one. Peter says: this man purchased a field with the reward of iniquity. And falling headlong, he burst asunder in the midst, and all his bowels gushed out.",
+   "Wait. In Matthew, the priests buy the field. In Acts, Judas buys it. In Matthew, he hangs. In Acts, he falls.",
+   "Acts adds that everyone in Jerusalem knew it. In their own language, the field was called Akeldama. The field of blood.",
+   "Readers have tried to join the two for centuries. The silver was Judas's money, so the field was bought in his name. And a body left hanging could fall, and burst.",
+   "Early Christians told it differently too. A fragment attributed to Papias says Judas swelled so badly that a wagon could hardly pass him, and that he died in his own field.",
+   "Matthew has another puzzle. He says the prophet Jeremiah foretold the thirty pieces of silver. But those words sound like Zechariah.",
+   "Zechariah eleven: thirty pieces of silver, thrown to the potter in the house of the Lord. Jeremiah has the potter's jar, and a field bought. Many scholars think Matthew blends them, under Jeremiah's name.",
+   "Tradition places Akeldama in the Hinnom valley, south of Jerusalem. Visitors still walk there today.",
+   "Follow for more stories from the Bible that most people never hear."
+  ],
+  "names": [
+   "l_00.wav",
+   "l_01.wav",
+   "l_02.wav",
+   "l_03.wav",
+   "l_04.wav",
+   "l_05.wav",
+   "l_06.wav",
+   "l_07.wav",
+   "l_08.wav",
+   "l_09.wav",
+   "l_10.wav",
+   "l_11.wav",
+   "l_12.wav"
+  ],
+  "tones": [
+   "hype",
+   "normal",
+   "normal",
+   "normal",
+   "hype",
+   "hype",
+   "normal",
+   "normal",
+   "normal",
+   "hype",
+   "normal",
+   "hype",
+   "calm"
+  ],
+  "tempo": 1.1
+ }
+}
