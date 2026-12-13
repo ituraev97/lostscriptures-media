@@ -1,0 +1,92 @@
+const HITS: [number, number, number][] = [[.2, 10, 6], [wt(0, 'only'), 16, 6], [wt(0, 'thirtysix'), 18, 6], [wt(1, 'ban'), 14, 6], [wt(2, 'smite'), 16, 6], [wt(3, 'israel'), 14, 6], [wt(4, 'achan'), 20, 6], [wt(5, 'coveted'), 16, 6], [wt(6, 'buried'), 14, 6], [wt(7, 'stoned'), 20, 6], [wt(8, 'children', 0, 1), 14, 6], [wt(9, 'fear'), 12, 6], [wt(11, 'hope'), 14, 6], [wt(12, 'yet'), 14, 6], [A(LAST), 12, 6]];
+const shotAt = (t: number) => { let s: S = SHs[0]; for (const x of SHs) if (t >= x.t0 + .15) s = x; return s; };
+const F = A(LAST);
+const T = (t: number, t0: number, t1: number, lines: string[], size: number, style: ('g' | 'c' | 'r')[], from: 'up' | 'zoom' | 'slam' = 'slam', y = 900) => <Title t={t} t0={t0} t1={t1} y={y} lines={lines} size={size} style={style} from={from} />;
+
+export const StoryVideo: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  let sx = 0, sy = 0; for (const [h, amp, dec] of HITS) { const [x, y] = shake(t, h, amp, dec); sx += x; sy += y; }
+  const cur = shotAt(t);
+  return <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', inset: 0, translate: `${sx}px ${sy}px`, scale: '1.03' }}>
+      {SHs.map((s, i) => s.clip ? <Clip key={i} t={t} t0={s.t0} t1={s.t1} clip={s.clip} at={s.at} vw={1080} vh={s.vh!} mode="band" />
+        : <Shot key={i} t={t} t0={s.t0} t1={s.t1} pic={s.pic!} from={s.from!} to={s.to} mode={s.mode} y={s.y} />)}
+    </div>
+    <PhotoShade />
+    <Credit s={t < F ? (cur.credit ?? cur.pic?.credit) : undefined} a={1} />
+    {T(t, .25, wt(0, 'yet', -.1), ['“ISRAEL', 'HATH SINNED”'], 112, ['g', 'c'])}
+    {T(t, wt(0, 'yet', -.1), wt(0, 'thirtysix', -.1), ['ONE MAN', 'TOOK ANYTHING'], 98, ['c', 'g'])}
+    {T(t, wt(0, 'thirtysix', -.1), NX(0), ['36 SOLDIERS', 'ALREADY DEAD'], 100, ['r', 'c'])}
+    <Chip s="JOSHUA 6–7" y={1270} a={env(t, A(1), NX(1), .2, .2)} />
+    {T(t, A(1), wt(1, 'everything', -.1), ['JERICHO', 'UNDER THE BAN'], 108, ['g', 'c'], 'up')}
+    {T(t, wt(1, 'everything', -.1), wt(1, 'keep', -.1), ['EVERYTHING', 'BELONGS TO THE LORD'], 84, ['c', 'g'])}
+    {T(t, wt(1, 'keep', -.1), NX(1), ['“THE ACCURSED', 'THING”'], 100, ['g', 'r'])}
+    {T(t, A(2), wt(2, 'they', -.1), ['LITTLE AI', ''], 140, ['g', 'c'], 'up')}
+    {T(t, wt(2, 'they', -.1), wt(2, 'men', -.1), ['THEY FLEE', ''], 140, ['c', 'g'])}
+    {T(t, wt(2, 'men', -.1), wt(2, 'hearts', -.1), ['ABOUT 36', 'MEN DIE'], 120, ['r', 'c'])}
+    {T(t, wt(2, 'hearts', -.1), NX(2), ['HEARTS MELT', 'LIKE WATER'], 96, ['g', 'c'])}
+    {T(t, A(3), wt(3, 'israel', -.1), ['“GET THEE UP”', ''], 104, ['g', 'c'], 'up')}
+    {T(t, wt(3, 'israel', -.1), wt(3, 'they', -.1), ['“ISRAEL', 'HATH SINNED”'], 112, ['c', 'r'])}
+    {T(t, wt(3, 'they', -.1), wt(3, 'and', -.1), ['TAKEN OF THE', 'ACCURSED THING'], 90, ['g', 'c'])}
+    {T(t, wt(3, 'and', -.1), NX(3), ['“AND STOLEN”', ''], 112, ['r', 'c'])}
+    {T(t, A(4), wt(4, 'tribe', -.1), ['THEN', 'THE LOT'], 130, ['g', 'c'], 'up')}
+    {T(t, wt(4, 'tribe', -.1), wt(4, 'clan', -.1), ['THE TRIBE', ''], 130, ['c', 'g'])}
+    {T(t, wt(4, 'clan', -.1), wt(4, 'family', -.1), ['THE CLAN', ''], 130, ['c', 'g'])}
+    {T(t, wt(4, 'family', -.1), wt(4, 'household', -.1), ['THE FAMILY', ''], 130, ['c', 'g'])}
+    {T(t, wt(4, 'household', -.1), wt(4, 'and', -.1), ['THE HOUSEHOLD', 'MAN BY MAN'], 92, ['g', 'c'])}
+    {T(t, wt(4, 'and', -.1), NX(4), ['ACHAN', 'IS TAKEN'], 130, ['r', 'c'])}
+    {T(t, A(5), wt(5, 'goodly', -.1), ['HE', 'CONFESSES'], 120, ['g', 'c'], 'up')}
+    {T(t, wt(5, 'goodly', -.1), wt(5, 'two', -.1), ['A BABYLONISH', 'GARMENT'], 98, ['c', 'g'])}
+    {T(t, wt(5, 'two', -.1), wt(5, 'and', -.1), ['200 SHEKELS', 'OF SILVER'], 104, ['g', 'c'])}
+    {T(t, wt(5, 'and', -.1), wt(5, 'i', -.1), ['A WEDGE OF GOLD', '50 SHEKELS'], 90, ['g', 'c'])}
+    {T(t, wt(5, 'i', -.1), NX(5), ['“I COVETED THEM', 'AND TOOK THEM”'], 72, ['c', 'r'])}
+    {T(t, A(6), wt(6, 'there', -.1), ['MESSENGERS', 'RUN TO HIS TENT'], 90, ['g', 'c'], 'up')}
+    {T(t, wt(6, 'there', -.1), NX(6), ['BURIED IN', 'THE EARTH'], 112, ['c', 'g'])}
+    {T(t, A(7), wt(7, 'why', -.1), ['THE VALLEY', 'OF ACHOR'], 110, ['g', 'c'], 'up')}
+    {T(t, wt(7, 'why', -.1), wt(7, 'achor', -.1, 1), ['“WHY HAST THOU', 'TROUBLED US?”'], 78, ['c', 'g'])}
+    {T(t, wt(7, 'achor', -.1, 1), wt(7, 'and', -.1), ['ACHOR =', '“TROUBLE”'], 120, ['g', 'r'])}
+    {T(t, wt(7, 'and', -.1), NX(7), ['STONED', 'WITH STONES'], 116, ['r', 'c'])}
+    {T(t, A(8), wt(8, 'scholars', -.1), ['DID HIS CHILDREN', 'DIE TOO?'], 92, ['g', 'c'], 'up')}
+    {T(t, wt(8, 'scholars', -.1), wt(8, 'deuteronomy', -.1), ['SCHOLARS', 'SPLIT'], 130, ['c', 'g'])}
+    <Chip s="DEUTERONOMY 24:16" y={1270} a={env(t, wt(8, 'deuteronomy', -.1), wt(8, 'some', -.1), .2, .2)} />
+    {T(t, wt(8, 'deuteronomy', -.1), wt(8, 'some', -.1), ['“FATHERS SHALL NOT', 'DIE FOR THE CHILDREN”'], 64, ['g', 'c'])}
+    {T(t, wt(8, 'some', -.1), wt(8, 'others', -.1), ['SOME: THE', 'FAMILY KNEW'], 104, ['c', 'r'])}
+    {T(t, wt(8, 'others', -.1), NX(8), ['OTHERS: THE TEXT', 'NEVER SAYS'], 84, ['g', 'c'])}
+    <Chip s="JOSHUA 8:1" y={1270} a={env(t, A(9), NX(9), .2, .2)} />
+    {T(t, A(9), wt(9, 'see', -.1), ['“FEAR NOT”', ''], 130, ['g', 'c'], 'up')}
+    {T(t, wt(9, 'see', -.1), NX(9), ['“I HAVE GIVEN', 'THE KING OF AI”'], 88, ['c', 'g'])}
+    {T(t, A(10), wt(10, 'garstang', -.1), ['ARCHAEOLOGISTS', 'STILL ARGUE'], 84, ['g', 'c'], 'up')}
+    {T(t, wt(10, 'garstang', -.1), wt(10, 'kenyon', -.1), ['GARSTANG:', 'C. 1400 BC'], 116, ['c', 'g'])}
+    {T(t, wt(10, 'kenyon', -.1), wt(10, 'and', -.1), ['KENYON:', 'CENTURIES EARLIER'], 92, ['g', 'c'])}
+    {T(t, wt(10, 'and', -.1), wt(10, 'most', -.1), ['WHERE', 'WAS AI?'], 124, ['c', 'g'])}
+    {T(t, wt(10, 'most', -.1), NX(10), ['ET-TELL OR', 'EL-MAQATIR?'], 104, ['g', 'c'])}
+    <Chip s="JOSHUA 22:20" y={1270} a={env(t, A(11), wt(11, 'but', -.1), .2, .2)} />
+    {T(t, A(11), wt(11, 'but', -.1), ['“PERISHED NOT', 'ALONE”'], 100, ['g', 'r'], 'up')}
+    {T(t, wt(11, 'but', -.1), wt(11, 'for', -.1), ['HOSEA TURNS', 'THE NAME'], 104, ['c', 'g'])}
+    {T(t, wt(11, 'for', -.1), NX(11), ['“A DOOR', 'OF HOPE”'], 126, ['g', 'c'])}
+    {T(t, A(12), wt(12, 'the', -.1), ['ONE MAN’S SECRET', 'COST A NATION?'], 78, ['g', 'c'], 'up')}
+    {T(t, wt(12, 'the', -.1), wt(12, 'yet', -.1), ['THE TEXT', 'SAYS YES'], 126, ['c', 'r'])}
+    {T(t, wt(12, 'yet', -.1), NX(12), ['TROUBLE', 'BECOMES HOPE'], 112, ['r', 'g'])}
+
+{/* follow */}
+    <AbsoluteFill style={{ background: 'rgba(4,4,9,.72)', opacity: env(t, F, DUR + 1, .4, .1) }} />
+    <div style={{ ...abs(CX - 70, 640), width: 140, height: 140, opacity: env(t, F + .1, DUR + 1, .4, .1), borderRadius: '50%', boxShadow: '0 0 0 3px rgba(212,175,106,.8), 0 0 60px rgba(212,175,106,.4)' }}><Logo size={140} /></div>
+    <Sub s="@lostscripturesbooks" y={800} a={env(t, F + .2, DUR + 1, .4, .1)} size={40} color={GL} />
+    <Title t={t} t0={F + .1} t1={DUR + 1} y={880} lines={['FOLLOW']} size={140} from="slam" />
+    <Sub s="for more stories from the Bible" y={1060} a={eout(P(t, wt(LAST, 'for'), wt(LAST, 'for') + .5))} size={50} />
+    <Sub s="that most people never hear" y={1125} a={eout(P(t, wt(LAST, 'most') - .3, wt(LAST, 'most') + .2))} size={50} color={GL} />
+
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%)' }} />
+    <Hud t={t} /><Captions t={t} />
+    <AbsoluteFill style={{ backgroundColor: '#000', opacity: Math.max(1 - P(t, 0, .2), P(t, DUR - .6, DUR)) }} />
+  </AbsoluteFill>;
+};
+
+export const StoryCover: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+  <Shot t={1} t0={0} t1={2} pic={TACH} from={[.34, .5, 1.15]} fi={0} fo={0} />
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(4,4,9,.85) 12%, rgba(4,4,9,.6) 30%, rgba(4,4,9,.1) 52%, rgba(4,4,9,0) 62%, rgba(4,4,9,.55) 88%)' }} />
+  <div style={{ ...abs(CX - 34 + 40, 300), width: 68, height: 68 }}><Logo size={68} /></div>
+  <div style={{ ...abs(90, 385, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: CR, opacity: .95, textShadow: '0 3px 12px #000' }}>JOSHUA 7</div>
+  <div style={{ ...abs(90, 460, 900), textAlign: 'center', ...goldText, fontFamily: CIN, fontWeight: 700, fontSize: 128, lineHeight: 1.04, whiteSpace: 'nowrap' }}>ONE MAN’S<br />SECRET</div>
+  <div style={{ ...abs(90, 790, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 84, lineHeight: 1.15, color: '#ff6a5a', textShadow: '0 0 30px rgba(220,40,30,.6), 0 4px 10px rgba(0,0,0,.9)' }}>36 DIED</div>
+</AbsoluteFill>;
