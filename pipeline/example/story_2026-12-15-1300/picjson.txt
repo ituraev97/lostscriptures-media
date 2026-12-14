@@ -1,0 +1,12 @@
+t194 {"src": "t194.jpg", "w": 2600, "h": 1613, "bg": "t194_bg.jpg"}
+t198 {"src": "t198.jpg", "w": 1808, "h": 1837, "bg": "t198_bg.jpg"}
+t200 {"src": "t200.jpg", "w": 1155, "h": 2200, "bg": "t200_bg.jpg"}
+t202 {"src": "t202.jpg", "w": 2600, "h": 2140, "bg": "t202_bg.jpg"}
+t260 {"src": "t260.jpg", "w": 2600, "h": 1762, "bg": "t260_bg.jpg"}
+dg90 {"src": "dg90.jpg", "w": 2095, "h": 2577, "bg": "dg90_bg.jpg"}
+db182 {"src": "db182.jpg", "w": 1996, "h": 2600, "bg": "db182_bg.jpg"}
+t204 {"src": "t204.jpg", "w": 1688, "h": 2600, "bg": "t204_bg.jpg"}
+t216 {"src": "t216.jpg", "w": 2511, "h": 1610, "bg": "t216_bg.jpg"}
+t248 {"src": "t248.jpg", "w": 2528, "h": 1587, "bg": "t248_bg.jpg"}
+r144 {"src": "r144.jpg", "w": 2145, "h": 1688, "bg": "r144_bg.jpg"}
+r147 {"src": "r147.jpg", "w": 2600, "h": 1790, "bg": "r147_bg.jpg"}

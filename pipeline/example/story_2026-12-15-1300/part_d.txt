@@ -1,0 +1,84 @@
+const HITS: [number, number, number][] = [[.2, 10, 6], [wt(0, 'drowned'), 16, 6], [wt(0, 'paid'), 14, 6], [wt(1, 'refuse'), 14, 6], [wt(1, 'cast'), 14, 6], [wt(3, 'death'), 14, 6], [wt(5, 'wept'), 18, 6], [wt(6, 'decreed'), 14, 6], [wt(7, 'go'), 18, 6], [wt(8, 'wages'), 16, 6], [wt(9, 'moses'), 14, 6], [wt(10, 'twist'), 12, 6], [wt(12, 'rebel'), 16, 6], [A(LAST), 14, 6]];
+const shotAt = (t: number) => { let s: S = SHs[0]; for (const x of SHs) if (t >= x.t0 + .15) s = x; return s; };
+const F = A(LAST);
+const T = (t: number, t0: number, t1: number, lines: string[], size: number, style: ('g' | 'c' | 'r')[], from: 'up' | 'zoom' | 'slam' = 'slam', y = 900) => <Title t={t} t0={t0} t1={t1} y={y} lines={lines} size={size} style={style} from={from} />;
+
+export const StoryVideo: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  let sx = 0, sy = 0; for (const [h, amp, dec] of HITS) { const [x, y] = shake(t, h, amp, dec); sx += x; sy += y; }
+  const cur = shotAt(t);
+  return <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', inset: 0, translate: `${sx}px ${sy}px`, scale: '1.03' }}>
+      {SHs.map((s, i) => s.clip ? <Clip key={i} t={t} t0={s.t0} t1={s.t1} clip={s.clip} at={s.at} vw={1080} vh={s.vh!} mode="band" />
+        : <Shot key={i} t={t} t0={s.t0} t1={s.t1} pic={s.pic!} from={s.from!} to={s.to} mode={s.mode} y={s.y} />)}
+    </div>
+    <PhotoShade />
+    <Credit s={t < F ? (cur.credit ?? cur.pic?.credit) : undefined} a={1} />
+    {T(t, .25, wt(0, 'then', -.1), ['EVERY HEBREW', 'BOY DROWNED'], 112, ['g', 'r'])}
+    {T(t, wt(0, 'then', -.1), NX(0), ['HIS DAUGHTER', 'PAID THE MOTHER'], 92, ['c', 'g'])}
+    <Chip s="EXODUS 1:15–22" y={1270} a={env(t, A(1), NX(1), .2, .2)} />
+    {T(t, A(1), wt(1, 'pharaoh', -.1), ['EXODUS 1', ''], 150, ['g', 'c'], 'up')}
+    {T(t, wt(1, 'pharaoh', -.1), wt(1, 'they', -.1), ['THE MIDWIVES', 'SHIPHRAH & PUAH'], 92, ['g', 'c'])}
+    {T(t, wt(1, 'they', -.1), wt(1, 'so', -.1), ['THEY REFUSE', ''], 140, ['c', 'g'])}
+    {T(t, wt(1, 'so', -.1), NX(1), ['“CAST EVERY SON', 'INTO THE RIVER”'], 88, ['r', 'c'])}
+    <Chip s="EXODUS 2:1–10" y={1270} a={env(t, A(2), NX(5), .2, .2)} />
+    {T(t, A(2), wt(2, 'hides', -.1), ['A GOODLY', 'CHILD'], 120, ['g', 'c'], 'up')}
+    {T(t, wt(2, 'hides', -.1), NX(2), ['HIDDEN', 'THREE MONTHS'], 120, ['c', 'g'])}
+    {T(t, A(3), wt(3, 'daubs', -.1), ['AN ARK OF', 'BULRUSHES'], 112, ['g', 'c'], 'up')}
+    {T(t, wt(3, 'daubs', -.1), wt(3, 'river', -.1), ['SLIME AND PITCH', ''], 110, ['c', 'g'])}
+    {T(t, wt(3, 'river', -.1), wt(3, 'death', -.1), ['THE RIVER OF', 'THE DECREE'], 96, ['g', 'r'])}
+    {T(t, wt(3, 'death', -.1), NX(3), ['THE DEATH', 'OF BOYS'], 124, ['r', 'c'])}
+    {T(t, A(4), wt(4, 'in', -.1), ['TEVA', ''], 160, ['g', 'c'], 'up')}
+    {T(t, wt(4, 'in', -.1), wt(4, 'his', -.1), ['SAME WORD AS', 'NOAH’S ARK'], 96, ['c', 'g'])}
+    {T(t, wt(4, 'his', -.1), NX(4), ['HIS SISTER', 'WATCHES'], 116, ['g', 'c'])}
+    {T(t, A(5), wt(5, 'she', -.1), ['PHARAOH’S', 'DAUGHTER'], 118, ['g', 'c'], 'up')}
+    {T(t, wt(5, 'she', -.1), wt(5, 'and', -.1), ['SHE OPENS', 'THE ARK'], 116, ['c', 'g'])}
+    {T(t, wt(5, 'and', -.1), NX(5), ['“THE BABE', 'WEPT”'], 130, ['c', 'r'])}
+    {T(t, A(6), wt(6, 'says', -.1), ['COMPASSION', ''], 130, ['g', 'c'], 'up')}
+    {T(t, wt(6, 'says', -.1), wt(6, 'knows', -.1), ['“ONE OF THE', 'HEBREWS’ CHILDREN”'], 80, ['c', 'g'])}
+    {T(t, wt(6, 'knows', -.1), NX(6), ['SHE KNOWS HER', 'FATHER’S DECREE'], 92, ['g', 'r'])}
+    {T(t, A(7), wt(7, 'shall', -.1), ['THE SISTER', 'STEPS OUT'], 112, ['g', 'c'], 'up')}
+    {T(t, wt(7, 'shall', -.1), wt(7, "pharaoh's", -.1), ['“SHALL I CALL', 'A NURSE?”'], 100, ['c', 'g'])}
+    {T(t, wt(7, "pharaoh's", -.1), wt(7, 'go', -.1), ['ONE WORD', ''], 130, ['g', 'c'])}
+    {T(t, wt(7, 'go', -.1), NX(7), ['“GO”', ''], 200, ['r', 'c'])}
+    {T(t, A(8), wt(8, 'princess', -.1), ['HER OWN', 'MOTHER'], 120, ['g', 'c'], 'up')}
+    {T(t, wt(8, 'princess', -.1), wt(8, 'wages', -.35), ['“NURSE IT', 'FOR ME”'], 112, ['c', 'g'])}
+    {T(t, wt(8, 'wages', -.35), wt(8, 'palace', -.1), ['“I WILL GIVE THEE', 'THY WAGES”'], 90, ['g', 'c'])}
+    {T(t, wt(8, 'palace', -.1), NX(8), ['THE PALACE PAYS', 'HER OWN MOTHER'], 92, ['c', 'r'])}
+    {T(t, A(9), wt(9, 'she', -.1), ['“HE BECAME', 'HER SON”'], 104, ['g', 'c'], 'up')}
+    {T(t, wt(9, 'she', -.1), NX(9), ['MOSES:', '“DREW HIM OUT”'], 104, ['c', 'g'])}
+    {T(t, A(10), wt(10, 'moses', -.1), ['THE TWIST', ''], 150, ['g', 'c'], 'up')}
+    {T(t, wt(10, 'moses', -.1), wt(10, 'mose', -.1), ['“MOSES” SOUNDS', 'EGYPTIAN'], 92, ['c', 'g'])}
+    {T(t, wt(10, 'mose', -.1), wt(10, 'hebrew', -.1), ['MOSE =', '“BORN OF”'], 124, ['g', 'c'])}
+    {T(t, wt(10, 'hebrew', -.1), NX(10), ['HEBREW PUN:', '“DRAW OUT”'], 104, ['c', 'g'])}
+    <Chip s="SARGON BIRTH LEGEND" y={1270} a={env(t, A(11), wt(11, 'only', -.1), .2, .2)} />
+    {T(t, A(11), wt(11, 'my', -.1), ['KING SARGON', 'OF AKKAD'], 100, ['g', 'c'], 'up')}
+    {T(t, wt(11, 'my', -.1), wt(11, 'only', -.1), ['“A BASKET OF REEDS,', 'SEALED WITH BITUMEN”'], 70, ['c', 'g'])}
+    {T(t, wt(11, 'only', -.1), wt(11, 'and', -.1), ['ONLY EXODUS ADDS', 'A PRINCESS'], 90, ['g', 'c'])}
+    {T(t, wt(11, 'and', -.1), NX(11), ['AND A SISTER', 'WHO BARGAINS'], 104, ['c', 'g'])}
+    {T(t, A(12), wt(12, 'text', -.1), ['WHY DID', 'SHE DO IT?'], 116, ['g', 'c'], 'up')}
+    {T(t, wt(12, 'text', -.1), wt(12, 'first', -.1), ['ONE REASON:', 'COMPASSION'], 112, ['c', 'g'])}
+    {T(t, wt(12, 'first', -.1), NX(12), ['THE FIRST REBEL', 'LIVED IN HIS PALACE'], 90, ['g', 'r'])}
+
+{/* follow */}
+    <AbsoluteFill style={{ background: 'rgba(4,4,9,.72)', opacity: env(t, F, DUR + 1, .4, .1) }} />
+    <div style={{ ...abs(CX - 70, 640), width: 140, height: 140, opacity: env(t, F + .1, DUR + 1, .4, .1), borderRadius: '50%', boxShadow: '0 0 0 3px rgba(212,175,106,.8), 0 0 60px rgba(212,175,106,.4)' }}><Logo size={140} /></div>
+    <Sub s="@lostscripturesbooks" y={800} a={env(t, F + .2, DUR + 1, .4, .1)} size={40} color={GL} />
+    <Title t={t} t0={F + .1} t1={DUR + 1} y={880} lines={['FOLLOW']} size={140} from="slam" />
+    <Sub s="for more stories from the Bible" y={1060} a={eout(P(t, wt(LAST, 'for'), wt(LAST, 'for') + .5))} size={50} />
+    <Sub s="that most people never hear" y={1125} a={eout(P(t, wt(LAST, 'most') - .3, wt(LAST, 'most') + .2))} size={50} color={GL} />
+
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%)' }} />
+    <Hud t={t} /><Captions t={t} />
+    <AbsoluteFill style={{ backgroundColor: '#000', opacity: Math.max(1 - P(t, 0, .2), P(t, DUR - .6, DUR)) }} />
+  </AbsoluteFill>;
+};
+
+export const StoryCover: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+  <Shot t={1} t0={0} t1={2} pic={TBRING} from={[.5, .62, 1.0]} fi={0} fo={0} />
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(4,4,9,.88) 12%, rgba(4,4,9,.62) 30%, rgba(4,4,9,.1) 52%, rgba(4,4,9,0) 62%, rgba(4,4,9,.6) 88%)' }} />
+  <div style={{ ...abs(CX - 34 + 40, 300), width: 68, height: 68 }}><Logo size={68} /></div>
+  <div style={{ ...abs(90, 385, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: CR, opacity: .95, textShadow: '0 3px 12px #000' }}>EXODUS 2</div>
+  <div style={{ ...abs(90, 460, 900), textAlign: 'center', ...goldText, fontFamily: CIN, fontWeight: 700, fontSize: 112, lineHeight: 1.04, whiteSpace: 'nowrap' }}>PHARAOH’S<br />DAUGHTER</div>
+  <div style={{ ...abs(90, 790, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 62, lineHeight: 1.15, color: '#ff6a5a', textShadow: '0 0 30px rgba(220,40,30,.6), 0 4px 10px rgba(0,0,0,.9)' }}>PAID MOSES’ OWN<br />MOTHER</div>
+</AbsoluteFill>;
