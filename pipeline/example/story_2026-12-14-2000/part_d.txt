@@ -1,0 +1,95 @@
+const HITS: [number, number, number][] = [[.2, 10, 6], [wt(0, 'chose'), 16, 6], [wt(2, 'shocking'), 16, 6], [wt(3, 'folly'), 14, 6], [wt(4, 'snaps'), 18, 6], [wt(5, 'side'), 12, 6], [wt(6, 'martha'), 18, 6], [wt(6, 'needful'), 14, 6], [wt(7, 'stop'), 14, 6], [wt(8, 'banquet'), 12, 6], [wt(9, 'meris'), 14, 6], [wt(10, 'dead'), 16, 6], [wt(10, 'believe'), 16, 6], [wt(11, 'served'), 12, 6], [wt(12, 'loved'), 16, 6], [A(LAST), 14, 6]];
+const shotAt = (t: number) => { let s: S = SHs[0]; for (const x of SHs) if (t >= x.t0 + .15) s = x; return s; };
+const F = A(LAST);
+const T = (t: number, t0: number, t1: number, lines: string[], size: number, style: ('g' | 'c' | 'r')[], from: 'up' | 'zoom' | 'slam' = 'slam', y = 900) => <Title t={t} t0={t0} t1={t1} y={y} lines={lines} size={size} style={style} from={from} />;
+
+export const StoryVideo: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  let sx = 0, sy = 0; for (const [h, amp, dec] of HITS) { const [x, y] = shake(t, h, amp, dec); sx += x; sy += y; }
+  const cur = shotAt(t);
+  return <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', inset: 0, translate: `${sx}px ${sy}px`, scale: '1.03' }}>
+      {SHs.map((s, i) => s.clip ? <Clip key={i} t={t} t0={s.t0} t1={s.t1} clip={s.clip} at={s.at} vw={1080} vh={s.vh!} mode="band" />
+        : <Shot key={i} t={t} t0={s.t0} t1={s.t1} pic={s.pic!} from={s.from!} to={s.to} mode={s.mode} y={s.y} />)}
+    </div>
+    <PhotoShade />
+    <Credit s={t < F ? (cur.credit ?? cur.pic?.credit) : undefined} a={1} />
+    {T(t, .25, wt(0, 'and', -.1), ['SHE COOKS', 'FOR JESUS'], 120, ['g', 'c'])}
+    {T(t, wt(0, 'and', -.1), NX(0), ['“MARY CHOSE', 'THE BETTER PART”'], 92, ['c', 'r'])}
+    <Chip s="LUKE 10:38–42" y={1270} a={env(t, A(1), NX(1), .2, .2)} />
+    {T(t, A(1), wt(1, 'john', -.1), ['A VILLAGE', 'NEAR JERUSALEM'], 100, ['g', 'c'], 'up')}
+    {T(t, wt(1, 'john', -.1), wt(1, 'certain', -.1), ['BETHANY', ''], 140, ['c', 'g'])}
+    {T(t, wt(1, 'certain', -.1), wt(1, 'into', -.1), ['MARTHA', ''], 150, ['g', 'c'])}
+    {T(t, wt(1, 'into', -.1), NX(1), ['“RECEIVED HIM', 'INTO HER HOUSE”'], 80, ['g', 'c'])}
+    {T(t, A(2), wt(2, 'and', -.1), ['MARTHA', 'THE HOST'], 124, ['g', 'c'], 'up')}
+    {T(t, wt(2, 'and', -.1), wt(2, 'she', -.1), ['MARY DOES SOMETHING', 'SHOCKING'], 76, ['c', 'r'])}
+    {T(t, wt(2, 'she', -.1), NX(2), ['SHE SITS AT', 'JESUS’ FEET'], 112, ['c', 'g'])}
+    {T(t, A(3), wt(3, 'paul', -.1), ['THAT IS HOW', 'A STUDENT SITS'], 92, ['g', 'c'], 'up')}
+    <Chip s="ACTS 22:3" y={1270} a={env(t, wt(3, 'paul', -.1), wt(3, 'and', -.1), .2, .2)} />
+    {T(t, wt(3, 'paul', -.1), wt(3, 'and', -.1), ['“AT THE FEET', 'OF GAMALIEL”'], 92, ['c', 'g'])}
+    <Chip s="MISHNAH SOTAH 3:4" y={1270} a={env(t, wt(3, 'rabbi', -.1), NX(3), .2, .2)} />
+    {T(t, wt(3, 'and', -.1), wt(3, 'teaching', -.1), ['DECADES LATER:', 'RABBI ELIEZER'], 90, ['g', 'c'])}
+    {T(t, wt(3, 'teaching', -.1), NX(3), ['TEACH A DAUGHTER', 'TORAH = FOLLY'], 84, ['c', 'r'])}
+    {T(t, A(4), wt(4, 'finally', -.1), ['TOO MUCH', 'SERVING'], 124, ['g', 'c'], 'up')}
+    {T(t, wt(4, 'finally', -.1), wt(4, 'lord', -.1), ['SHE SNAPS', ''], 140, ['r', 'c'])}
+    {T(t, wt(4, 'lord', -.1), wt(4, 'bid', -.1), ['“LORD, DOST THOU', 'NOT CARE?”'], 84, ['c', 'g'])}
+    {T(t, wt(4, 'bid', -.1), NX(4), ['“BID HER', 'HELP ME”'], 112, ['g', 'c'])}
+    {T(t, A(5), wt(5, 'everyone', -.1), ['EVERY HOST', 'KNOWS THIS MOMENT'], 84, ['g', 'c'], 'up')}
+    {T(t, wt(5, 'everyone', -.1), NX(5), ['WHOSE SIDE WILL', 'HE TAKE?'], 96, ['c', 'g'])}
+    {T(t, A(6), wt(6, 'thou', -.1), ['“MARTHA,', 'MARTHA”'], 140, ['g', 'c'], 'up')}
+    {T(t, wt(6, 'thou', -.1), wt(6, 'but', -.1), ['“CAREFUL AND', 'TROUBLED”'], 100, ['c', 'g'])}
+    {T(t, wt(6, 'but', -.1), wt(6, 'and', -.1, 1), ['“ONE THING', 'IS NEEDFUL”'], 100, ['g', 'c'])}
+    {T(t, wt(6, 'and', -.1, 1), wt(6, 'which', -.1), ['MARY CHOSE', 'THE GOOD PART'], 98, ['c', 'g'])}
+    {T(t, wt(6, 'which', -.1), NX(6), ['“SHALL NOT BE', 'TAKEN AWAY”'], 96, ['g', 'r'])}
+    {T(t, A(7), wt(7, 'stop', -.1), ['NOTICE WHAT', 'HE NEVER SAYS'], 92, ['g', 'c'], 'up')}
+    {T(t, wt(7, 'stop', -.1), wt(7, 'he', -.1, 1), ['“STOP', 'SERVING”'], 130, ['r', 'c'])}
+    {T(t, wt(7, 'he', -.1, 1), wt(7, 'and', -.1), ['HE NAMES', 'HER WORRY'], 112, ['g', 'c'])}
+    {T(t, wt(7, 'and', -.1), NX(7), ['THE DOUBLED NAME', 'IS TENDER'], 88, ['c', 'g'])}
+    {T(t, A(8), wt(8, 'few', -.1), ['SOME EARLY', 'MANUSCRIPTS'], 96, ['g', 'c'], 'up')}
+    {T(t, wt(8, 'few', -.1), wt(8, 'maybe', -.1), ['“FEW THINGS ARE', 'NEEDFUL, OR ONE”'], 76, ['c', 'g'])}
+    {T(t, wt(8, 'maybe', -.1), wt(8, 'you', -.1), ['A GENTLE', 'JOKE?'], 130, ['g', 'c'])}
+    {T(t, wt(8, 'you', -.1), wt(8, 'one', -.1, 1), ['NO BANQUET', 'NEEDED'], 112, ['c', 'g'])}
+    {T(t, wt(8, 'one', -.1, 1), NX(8), ['ONE DISH', 'IS ENOUGH'], 112, ['g', 'c'])}
+    {T(t, A(9), wt(9, 'meris', -.1), ['“GOOD PART”', ''], 130, ['g', 'c'], 'up')}
+    {T(t, wt(9, 'meris', -.1), wt(9, 'like', -.1), ['MERIS =', 'A SHARE'], 124, ['c', 'g'])}
+    {T(t, wt(9, 'like', -.1), wt(9, 'her', -.1), ['LIKE AN', 'INHERITANCE'], 106, ['g', 'c'])}
+    {T(t, wt(9, 'her', -.1), NX(9), ['HER SEAT', 'IS HERS'], 120, ['c', 'r'])}
+    <Chip s="JOHN 11:20–27" y={1270} a={env(t, wt(10, 'john', -.1), NX(10), .2, .2)} />
+    {T(t, A(10), wt(10, 'john', -.1), ['NOW WATCH', 'MARTHA'], 124, ['g', 'c'], 'up')}
+    {T(t, wt(10, 'john', -.1), wt(10, 'her', -.1), ['JOHN 11', ''], 150, ['c', 'g'])}
+    {T(t, wt(10, 'her', -.1), wt(10, 'mary', -.1), ['HER BROTHER', 'IS DEAD'], 108, ['r', 'c'])}
+    {T(t, wt(10, 'mary', -.1), wt(10, 'but', -.1), ['MARY SITS', 'STILL'], 124, ['c', 'g'])}
+    {T(t, wt(10, 'but', -.1), wt(10, 'i', -.1), ['MARTHA RUNS', 'TO MEET HIM'], 100, ['g', 'c'])}
+    {T(t, wt(10, 'i', -.1), NX(10), ['“THOU ART THE CHRIST,', 'THE SON OF GOD”'], 70, ['g', 'c'])}
+    <Chip s="JOHN 12:2" y={1270} a={env(t, A(11), NX(11), .2, .2)} />
+    {T(t, A(11), wt(11, 'martha', -.1), ['ANOTHER SUPPER', 'IN BETHANY'], 96, ['g', 'c'], 'up')}
+    {T(t, wt(11, 'martha', -.1), wt(11, 'and', -.1), ['MARTHA', 'SERVED'], 132, ['g', 'c'])}
+    {T(t, wt(11, 'and', -.1), NX(11), ['NO ONE', 'STOPS HER'], 124, ['c', 'g'])}
+    {T(t, A(12), wt(12, 'no', -.1), ['DID JESUS', 'REBUKE SERVING?'], 92, ['g', 'c'], 'up')}
+    {T(t, wt(12, 'no', -.1), wt(12, 'one', -.1), ['“WORTH” IS NOT', 'HER KITCHEN'], 90, ['c', 'g'])}
+    {T(t, wt(12, 'one', -.1), wt(12, 'one', -.1, 1), ['ONE SERVES', ''], 130, ['g', 'c'])}
+    {T(t, wt(12, 'one', -.1, 1), wt(12, 'both', -.1), ['ONE LISTENS', ''], 130, ['c', 'g'])}
+    {T(t, wt(12, 'both', -.1), NX(12), ['BOTH ARE', 'LOVED'], 130, ['g', 'r'])}
+
+{/* follow */}
+    <AbsoluteFill style={{ background: 'rgba(4,4,9,.72)', opacity: env(t, F, DUR + 1, .4, .1) }} />
+    <div style={{ ...abs(CX - 70, 640), width: 140, height: 140, opacity: env(t, F + .1, DUR + 1, .4, .1), borderRadius: '50%', boxShadow: '0 0 0 3px rgba(212,175,106,.8), 0 0 60px rgba(212,175,106,.4)' }}><Logo size={140} /></div>
+    <Sub s="@lostscripturesbooks" y={800} a={env(t, F + .2, DUR + 1, .4, .1)} size={40} color={GL} />
+    <Title t={t} t0={F + .1} t1={DUR + 1} y={880} lines={['FOLLOW']} size={140} from="slam" />
+    <Sub s="for more stories from the Bible" y={1060} a={eout(P(t, wt(LAST, 'for'), wt(LAST, 'for') + .5))} size={50} />
+    <Sub s="that most people never hear" y={1125} a={eout(P(t, wt(LAST, 'most') - .3, wt(LAST, 'most') + .2))} size={50} color={GL} />
+
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%)' }} />
+    <Hud t={t} /><Captions t={t} />
+    <AbsoluteFill style={{ backgroundColor: '#000', opacity: Math.max(1 - P(t, 0, .2), P(t, DUR - .6, DUR)) }} />
+  </AbsoluteFill>;
+};
+
+export const StoryCover: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+  <Shot t={1} t0={0} t1={2} pic={TMARY} from={[.4, .55, 1.25]} fi={0} fo={0} />
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(4,4,9,.85) 12%, rgba(4,4,9,.6) 30%, rgba(4,4,9,.1) 52%, rgba(4,4,9,0) 62%, rgba(4,4,9,.55) 88%)' }} />
+  <div style={{ ...abs(CX - 34 + 40, 300), width: 68, height: 68 }}><Logo size={68} /></div>
+  <div style={{ ...abs(90, 385, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: CR, opacity: .95, textShadow: '0 3px 12px #000' }}>LUKE 10</div>
+  <div style={{ ...abs(90, 460, 900), textAlign: 'center', ...goldText, fontFamily: CIN, fontWeight: 700, fontSize: 112, lineHeight: 1.04, whiteSpace: 'nowrap' }}>SHE COOKED<br />FOR JESUS</div>
+  <div style={{ ...abs(90, 790, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 62, lineHeight: 1.15, color: '#ff6a5a', textShadow: '0 0 30px rgba(220,40,30,.6), 0 4px 10px rgba(0,0,0,.9)' }}>HE SAID HER SISTER<br />CHOSE BETTER</div>
+</AbsoluteFill>;
