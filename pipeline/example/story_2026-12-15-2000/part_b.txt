@@ -1,0 +1,27 @@
+const FM = 'From the Manger to the Cross (1912)' + pd;
+const A = (i: number, o = 0) => SEG[i].s + o;
+const wt = (i: number, w: string, o = 0, n = 0) => { const toks = SEG[i].txt.split(' '); const ks = toks.map((x, j) => x.toLowerCase().replace(/[^a-z']/g, '') === w ? j : -1).filter(j => j >= 0); const k = ks.length ? ks[Math.min(n, ks.length - 1)] : 0; return (SEG[i].ws[k] ?? SEG[i].s) + o; };
+const NX = (i: number, o = 0) => SEG[i].n + o;
+const LAST = SEG.length - 1;
+type S = { t0: number; t1: number; pic?: Pic; from?: Cam; to?: Cam; mode?: 'cover' | 'fit'; clip?: string; at?: number; vh?: number; credit?: string; y?: number };
+type D = Omit<S, 't0' | 't1'>;
+const SH: S[] = [];
+const L = (i: number, defs: D[]) => { const a = i === 0 ? 0 : A(i) - .05, b = NX(i) + (i === LAST ? 0 : .1), d = (b - a) / defs.length; defs.forEach((x, k) => SH.push({ ...x, t0: a + k * d - (k ? .08 : 0), t1: a + (k + 1) * d + .08 })); };
+const cl = (clip: string, at: number, vh = 810): D => ({ clip, at, vh, credit: FM });
+L(0, [{ pic: DSAM, from: [.5, .5, 1.2], to: [.5, .38, 1.55] }, { pic: RDESC, from: [.2, .6, 1.3], to: [.85, .75, 1.5] }]);
+L(1, [{ pic: TLAW, from: [.75, .55, 1.4], to: [.68, .5, 1.8] }, { pic: TLAW, from: [.2, .6, 1.7], to: [.3, .55, 2.0] }, cl('f5.mp4', .4)]);
+L(2, [{ pic: RDESC, from: [.1, .5, 1.3], to: [.9, .5, 1.3] }, { pic: RJER, from: [.2, .55, 1.3], to: [.8, .6, 1.3] }, cl('f1.mp4', .3)]);
+L(3, [{ pic: RDEAD, from: [.3, .5, 1.3], to: [.7, .5, 1.3] }, { pic: DSAM, from: [.3, .88, 1.6], to: [.5, .7, 1.4] }, { pic: RDESC, from: [.88, .8, 1.8], to: [.9, .85, 2.2] }]);
+L(4, [{ pic: TTEMP, from: [.3, .4, 1.3], to: [.6, .5, 1.6] }, cl('f3.mp4', .5)]);
+L(5, [{ pic: TWOE, from: [.3, .5, 1.3], to: [.55, .5, 1.6] }, { pic: TVESS, from: [.5, .4, 1.2], to: [.5, .6, 1.4] }]);
+L(6, [{ pic: DSAM, from: [.5, .42, 1.5], to: [.45, .35, 2.0] }, cl('f4.mp4', .3)]);
+L(7, [{ pic: TLEP, from: [.3, .45, 1.2], to: [.6, .5, 1.3] }, { pic: RPILG, from: [.5, .65, 1.5], to: [.5, .6, 1.9] }]);
+L(8, [{ pic: DSAM, from: [.45, .5, 1.5], to: [.5, .5, 1.75] }, { pic: DINN, from: [.5, .5, 1.2], to: [.4, .5, 1.6] }]);
+L(9, [{ pic: DINN, from: [.8, .3, 1.4], to: [.75, .35, 1.7] }, { pic: RJER, from: [.5, .5, 1.3], to: [.5, .55, 1.6] }]);
+L(10, [{ pic: TLAW, from: [.5, .5, 1.4], to: [.7, .5, 1.9] }, cl('f5.mp4', 3.6)]);
+L(11, [{ pic: TLAW, from: [.25, .55, 2.0], to: [.3, .55, 2.4] }, { pic: DSAM, from: [.5, .5, 1.3], to: [.5, .45, 1.6] }, cl('f6.mp4', .4)]);
+L(12, [{ pic: DINN, from: [.3, .45, 1.3], to: [.35, .5, 1.6] }, { pic: TLEP, from: [.5, .6, 1.3], to: [.6, .5, 1.5] }]);
+L(13, [{ pic: RDESC, mode: 'fit', y: 880, from: [.5, .5, 1.0], to: [.5, .5, 1.15] }]);
+const SHs = SH.map((s, i) => i === SH.length - 1 ? { ...s, t1: DUR + .1 } : s);
+const CH: [number, string][] = [[0, 'the hook'], [A(1), 'the lawyer'], [A(2), 'the road'], [A(4), 'passed by'], [A(6), 'a Samaritan'], [A(8), 'mercy'], [A(10), 'the question'], [A(12), 'the point']];
+

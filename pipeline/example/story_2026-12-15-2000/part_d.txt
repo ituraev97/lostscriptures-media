@@ -1,0 +1,92 @@
+const HITS: [number, number, number][] = [[.2, 10, 6], [wt(0, 'walked'), 16, 6], [wt(3, 'stripped'), 16, 6], [wt(4, 'passed'), 14, 6], [wt(6, 'samaritan', 0, 1), 18, 6], [wt(8, 'compassion'), 12, 6], [wt(10, 'flips'), 12, 6], [wt(11, 'cannot'), 16, 6], [wt(12, 'mercy'), 16, 6], [A(LAST), 14, 6]];
+const shotAt = (t: number) => { let s: S = SHs[0]; for (const x of SHs) if (t >= x.t0 + .15) s = x; return s; };
+const F = A(LAST);
+const T = (t: number, t0: number, t1: number, lines: string[], size: number, style: ('g' | 'c' | 'r')[], from: 'up' | 'zoom' | 'slam' = 'slam', y = 900) => <Title t={t} t0={t0} t1={t1} y={y} lines={lines} size={size} style={style} from={from} />;
+
+export const StoryVideo: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  let sx = 0, sy = 0; for (const [h, amp, dec] of HITS) { const [x, y] = shake(t, h, amp, dec); sx += x; sy += y; }
+  const cur = shotAt(t);
+  return <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', inset: 0, translate: `${sx}px ${sy}px`, scale: '1.03' }}>
+      {SHs.map((s, i) => s.clip ? <Clip key={i} t={t} t0={s.t0} t1={s.t1} clip={s.clip} at={s.at} vw={1080} vh={s.vh!} mode="band" />
+        : <Shot key={i} t={t} t0={s.t0} t1={s.t1} pic={s.pic!} from={s.from!} to={s.to} mode={s.mode} y={s.y} />)}
+    </div>
+    <PhotoShade />
+    <Credit s={t < F ? (cur.credit ?? cur.pic?.credit) : undefined} a={1} />
+    {T(t, .25, wt(0, 'and', -.1), ['A PRIEST SAW', 'A DYING MAN'], 100, ['g', 'c'])}
+    {T(t, wt(0, 'and', -.1), wt(0, 'jesus', -.1), ['AND WALKED', 'PAST'], 124, ['r', 'c'])}
+    {T(t, wt(0, 'jesus', -.1), wt(0, 'who', -.1), ['JESUS TOLD IT', 'TO A LAWYER'], 96, ['g', 'c'])}
+    {T(t, wt(0, 'who', -.1), NX(0), ['HE COULD NOT SAY', 'THE HERO’S NAME'], 84, ['c', 'r'])}
+    <Chip s="LUKE 10:25–37" y={1270} a={env(t, A(1), NX(1), .2, .2)} />
+    {T(t, A(1), wt(1, 'lawyer', -.1), ['LUKE 10', ''], 150, ['g', 'c'], 'up')}
+    {T(t, wt(1, 'lawyer', -.1), wt(1, 'what', -.1), ['A LAWYER', 'TESTS JESUS'], 104, ['g', 'c'])}
+    {T(t, wt(1, 'what', -.1), wt(1, 'love', -.1), ['“WHAT SHALL I DO TO', 'INHERIT', 'ETERNAL LIFE?”'], 76, ['c', 'g', 'g'])}
+    {T(t, wt(1, 'love', -.1), wt(1, 'but', -.1), ['“LOVE THY', 'NEIGHBOUR”'], 112, ['g', 'c'])}
+    {T(t, wt(1, 'but', -.1), NX(1), ['“AND WHO IS', 'MY NEIGHBOUR?”'], 92, ['c', 'r'])}
+    {T(t, A(2), wt(2, 'certain', -.1), ['JESUS ANSWERS', 'WITH A STORY'], 96, ['g', 'c'], 'up')}
+    {T(t, wt(2, 'certain', -.1), wt(2, 'is', -.1), ['JERUSALEM', 'TO JERICHO'], 112, ['g', 'c'])}
+    {T(t, wt(2, 'is', -.1), wt(2, 'seventeen', -.1), ['“DOWN”', 'IS LITERAL'], 120, ['c', 'g'])}
+    {T(t, wt(2, 'seventeen', -.1), wt(2, 'and', -.1), ['17 MILES', ''], 150, ['g', 'c'])}
+    {T(t, wt(2, 'and', -.1), NX(2), ['3,000 FEET', 'OF DESCENT'], 112, ['c', 'r'])}
+    {T(t, A(3), wt(3, 'the', -.1), ['EVEN IN 1839', ''], 120, ['g', 'c'], 'up')}
+    <Chip s="DAVID ROBERTS, THE HOLY LAND" y={1270} a={env(t, wt(3, 'the', -.1), wt(3, 'robbers', -.1), .2, .2)} />
+    {T(t, wt(3, 'the', -.1), wt(3, 'robbers', -.1), ['“NO STRANGER', 'WITHOUT AN ESCORT”'], 84, ['c', 'g'])}
+    {T(t, wt(3, 'robbers', -.1), wt(3, 'and', -.1), ['ROBBERS', 'STRIPPED HIM'], 112, ['r', 'c'])}
+    {T(t, wt(3, 'and', -.1), NX(3), ['LEFT HIM', 'HALF DEAD'], 124, ['c', 'r'])}
+    {T(t, A(4), wt(4, 'he', -.1), ['A PRIEST', 'COMES DOWN'], 112, ['g', 'c'], 'up')}
+    {T(t, wt(4, 'he', -.1), wt(4, 'so', -.1), ['“PASSED BY ON', 'THE OTHER SIDE”'], 88, ['g', 'c'])}
+    {T(t, wt(4, 'so', -.1), NX(4), ['SO DID', 'A LEVITE'], 120, ['c', 'r'])}
+    <Chip s="NUMBERS 19:11" y={1270} a={env(t, wt(5, 'numbers', -.1), NX(5), .2, .2)} />
+    {T(t, A(5), wt(5, 'touching', -.1), ['WHY?', ''], 170, ['r', 'c'], 'slam')}
+    {T(t, wt(5, 'touching', -.1), wt(5, 'and', -.1), ['TOUCH A CORPSE', '= UNCLEAN'], 96, ['g', 'c'])}
+    {T(t, wt(5, 'and', -.1), NX(5), ['HALF DEAD =', 'A CORPSE?'], 104, ['c', 'r'])}
+    {T(t, A(6), wt(6, 'listeners', -.1), ['THEN COMES', 'A SAMARITAN'], 108, ['g', 'c'], 'up')}
+    {T(t, wt(6, 'listeners', -.1), wt(6, 'instead', -.1), ['THEY EXPECTED', 'AN ISRAELITE'], 100, ['c', 'g'])}
+    {T(t, wt(6, 'instead', -.1), wt(6, 'samaritan', -.1, 1), ['INSTEAD', 'JESUS SAYS'], 112, ['g', 'c'])}
+    {T(t, wt(6, 'samaritan', -.1, 1), NX(6), ['“SAMARITAN”', ''], 132, ['r', 'c'], 'slam')}
+    <Chip s="JOHN 4:9 · JOHN 8:48" y={1270} a={env(t, A(7), NX(7), .2, .2)} />
+    {T(t, A(7), wt(7, 'in', -.1), ['NO DEALINGS', 'WITH SAMARITANS'], 92, ['g', 'c'], 'up')}
+    {T(t, wt(7, 'in', -.1), wt(7, 'thou', -.1), ['THEY INSULT', 'JESUS HIMSELF'], 100, ['c', 'g'])}
+    {T(t, wt(7, 'thou', -.1), NX(7), ['“THOU ART A', 'SAMARITAN”'], 100, ['r', 'c'])}
+    {T(t, A(8), wt(8, 'bound', -.1), ['COMPASSION', ''], 132, ['g', 'c'], 'up')}
+    {T(t, wt(8, 'bound', -.1), wt(8, 'set', -.1), ['WOUNDS BOUND', 'OIL AND WINE'], 96, ['g', 'c'])}
+    {T(t, wt(8, 'set', -.1), NX(8), ['ON HIS', 'OWN BEAST'], 120, ['c', 'g'])}
+    <Chip s="TWO PENCE = TWO DAYS’ WAGES" y={1270} a={env(t, A(9), wt(9, 'whatsoever', -.1), .2, .2)} />
+    {T(t, A(9), wt(9, 'about', -.1), ['NEXT DAY:', 'TWO PENCE'], 112, ['g', 'c'], 'up')}
+    {T(t, wt(9, 'about', -.1), wt(9, 'whatsoever', -.1), ['TWO DAYS’', 'WAGES'], 120, ['c', 'g'])}
+    {T(t, wt(9, 'whatsoever', -.1), NX(9), ['“I WILL', 'REPAY THEE”'], 120, ['g', 'c'])}
+    {T(t, A(10), wt(10, 'jesus', -.1), ['NOW THE QUESTION', 'FLIPS'], 92, ['g', 'r'], 'up')}
+    {T(t, wt(10, 'jesus', -.1), wt(10, 'which', -.1), ['JESUS ASKS', ''], 130, ['c', 'g'])}
+    {T(t, wt(10, 'which', -.1), NX(10), ['“WHICH WAS', 'NEIGHBOUR?”'], 108, ['g', 'c'])}
+    {T(t, A(11), wt(11, 'not', -.1), ['THE LAWYER', 'CANNOT SAY IT'], 100, ['g', 'c'], 'up')}
+    {T(t, wt(11, 'not', -.1), wt(11, 'he', -.1), ['NOT', '“SAMARITAN”'], 112, ['c', 'r'], 'slam')}
+    {T(t, wt(11, 'he', -.1), wt(11, 'jesus', -.1), ['“HE THAT SHEWED', 'MERCY ON HIM”'], 80, ['g', 'c'])}
+    {T(t, wt(11, 'jesus', -.1), NX(11), ['“GO, AND DO', 'THOU LIKEWISE”'], 96, ['g', 'c'])}
+    {T(t, A(12), wt(12, 'no', -.1), ['THE VICTIM:', 'STRIPPED'], 108, ['g', 'c'], 'up')}
+    {T(t, wt(12, 'no', -.1), wt(12, 'nobody', -.1), ['NO NAME.', 'NO NATION.'], 112, ['c', 'g'])}
+    {T(t, wt(12, 'nobody', -.1), wt(12, 'only', -.1), ['JEW OR', 'SAMARITAN?'], 112, ['g', 'c'])}
+    {T(t, wt(12, 'only', -.1), NX(12), ['ONLY MERCY', 'CROSSED THE LINE'], 92, ['c', 'r'])}
+
+{/* follow */}
+    <AbsoluteFill style={{ background: 'rgba(4,4,9,.72)', opacity: env(t, F, DUR + 1, .4, .1) }} />
+    <div style={{ ...abs(CX - 70, 640), width: 140, height: 140, opacity: env(t, F + .1, DUR + 1, .4, .1), borderRadius: '50%', boxShadow: '0 0 0 3px rgba(212,175,106,.8), 0 0 60px rgba(212,175,106,.4)' }}><Logo size={140} /></div>
+    <Sub s="@lostscripturesbooks" y={800} a={env(t, F + .2, DUR + 1, .4, .1)} size={40} color={GL} />
+    <Title t={t} t0={F + .1} t1={DUR + 1} y={880} lines={['FOLLOW']} size={140} from="slam" />
+    <Sub s="for more stories from the Bible" y={1060} a={eout(P(t, wt(LAST, 'for'), wt(LAST, 'for') + .5))} size={50} />
+    <Sub s="that most people never hear" y={1125} a={eout(P(t, wt(LAST, 'most') - .3, wt(LAST, 'most') + .2))} size={50} color={GL} />
+
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%)' }} />
+    <Hud t={t} /><Captions t={t} />
+    <AbsoluteFill style={{ backgroundColor: '#000', opacity: Math.max(1 - P(t, 0, .2), P(t, DUR - .6, DUR)) }} />
+  </AbsoluteFill>;
+};
+
+export const StoryCover: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#040409', overflow: 'hidden' }}>
+  <Shot t={1} t0={0} t1={2} pic={DSAM} from={[.5, .5, 1.2]} fi={0} fo={0} />
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(4,4,9,.85) 12%, rgba(4,4,9,.6) 30%, rgba(4,4,9,.1) 52%, rgba(4,4,9,0) 62%, rgba(4,4,9,.55) 88%)' }} />
+  <div style={{ ...abs(CX - 34 + 40, 300), width: 68, height: 68 }}><Logo size={68} /></div>
+  <div style={{ ...abs(90, 385, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: CR, opacity: .95, textShadow: '0 3px 12px #000' }}>LUKE 10</div>
+  <div style={{ ...abs(90, 460, 900), textAlign: 'center', ...goldText, fontFamily: CIN, fontWeight: 700, fontSize: 112, lineHeight: 1.04, whiteSpace: 'nowrap' }}>HE SAW HIM<br />WALKED PAST</div>
+  <div style={{ ...abs(90, 790, 900), textAlign: 'center', fontFamily: CIN, fontWeight: 700, fontSize: 62, lineHeight: 1.15, color: '#ff6a5a', textShadow: '0 0 30px rgba(220,40,30,.6), 0 4px 10px rgba(0,0,0,.9)' }}>THE HERO WAS<br />A SAMARITAN</div>
+</AbsoluteFill>;
