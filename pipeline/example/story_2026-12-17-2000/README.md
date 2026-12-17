@@ -1,0 +1,4 @@
+# Story 2026-12-17 20:00 reel: Why Did Jesus Praise a Dishonest Manager? (Luke 16:1-13). Slot branch media-reel-2000.
+Voice Kokoro am_michael (speed 1.1, atempo 1.12), synthesized score/SFX (audio.py, loudnorm -15). No media committed.
+Art: Tissot Life of Our Saviour 1899 (Judas goes to the Chief Priests, Lazarus at the Rich Man's Door, Rich Young Man, Christ driving out them that sold in the Temple, Jesus speaking in the Treasury, Widow's Mite, Jerusalem Jerusalem), Foster Story of the Bible (money found in the sacks), Roberts Holy Land (Jerusalem from the road to Bethany, Nazareth); films The King of Kings 1927 (k1 1618s, k2 3596s, k3 4316s), From the Manger to the Cross 1912 (m1 1128s, m2 1098s).
+Research: Fitzmyer, "The Story of the Dishonest Manager", Theological Studies 25 (1964) (100 baths ~800-900 gal, 100 kors ~1000-1200 bu, Derrett interest reading, 'more puzzling').
