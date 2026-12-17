@@ -1,0 +1,4 @@
+# Story 2026-12-18 13:00 reel: Why Was Herod So Afraid of a Baby? (Matthew 2). Slot branch media-reel-1300.
+Voice Kokoro am_michael (speed 1.1, atempo 1.12), synthesized score/SFX (audio.py, loudnorm -15). Video crf 26 = 45.5 MB, 105.85 s. No media committed.
+Art: Tissot Life of Our Saviour 1899 (Magi on their Journey, Interview of the Magi with Herod, Adoration of the Magi, Flight into Egypt, Sojourn in Egypt), Doré Bible Gallery (Star in the East, Flight into Egypt, Massacre of the Innocents), Roberts Holy Land (Bethlehem, Jericho, Convent of St Saba, Jerusalem); film From the Manger to the Cross 1912 (fmA 570s, fmB 480s, fmC 685s, fmD 1095s).
+Research: Josephus (Mariamne, sons Alexander and Aristobulus c. 7 BC, Jericho plan, Salome), Macrobius Saturnalia 2.4.11 (c. AD 400), Matthew 2, only Matthew records the massacre; scholars divided (Maier: small village, handful of boys).
