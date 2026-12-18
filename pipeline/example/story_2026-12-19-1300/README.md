@@ -1,0 +1,1 @@
+# Story 2026-12-19 13:00 reel: Why Did God Tell Hosea to Marry a Woman Who Would Leave Him? Slot branch media-reel-1300. Kokoro am_michael (speed 1.1, atempo 1.08), synthesized score/SFX, -14 LUFS, crf 25 = 70.5 MB, 102.1 s. Rendered in 244-frame chunks, --concurrency=1. No media committed.
