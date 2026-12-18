@@ -1,0 +1,1 @@
+# Story 2026-12-18 20:00 reel: Why Did Jesus Look at Them With Anger? (Mark 3:1-6). Slot branch media-reel-2000. Voice Kokoro am_michael (speed 1.1, atempo 1.08), synthesized score/SFX, -14 LUFS, crf 23 = 76.8 MB, 97.6 s. Rendered in 244-frame chunks with --concurrency=1 (two parallel renders were OOM-killed). No media committed.
