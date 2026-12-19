@@ -1,0 +1,4 @@
+cd /home/claude/w/proj/public
+(timeout 300 python3 /home/claude/lostscriptures-media/pipeline/visuals/pd.py film TheTenCommandments1923NR_201503 2120 6 -o tcA.mp4; timeout 300 python3 /home/claude/lostscriptures-media/pipeline/visuals/pd.py film TheTenCommandments1923NR_201503 2440 6 -o tcC.mp4; timeout 300 python3 /home/claude/lostscriptures-media/pipeline/visuals/pd.py film TheTenCommandments1923NR_201503 2880 6 -o tcG.mp4) &
+(timeout 300 python3 /home/claude/lostscriptures-media/pipeline/visuals/pd.py film TheTenCommandments1923NR_201503 2960 6 -o tcI.mp4; timeout 300 python3 /home/claude/lostscriptures-media/pipeline/visuals/pd.py film TheTenCommandments1923NR_201503 1160 6 -o tcM.mp4; timeout 300 python3 /home/claude/lostscriptures-media/pipeline/visuals/pd.py film TheTenCommandments1923NR_201503 2560 6 -o tcJ.mp4) &
+wait; echo done > ../clips3.done
