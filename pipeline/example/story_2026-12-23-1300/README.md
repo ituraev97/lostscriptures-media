@@ -1,0 +1,2 @@
+# Story 2026-12-23 13:00 ET reel: Who Buried Moses? (Deut 34, Jude 9). Slot branch media-reel-1300. Kokoro am_michael (atempo 1.06). No media committed.
+Pictures: Tissot OT (leaves 268,272,304,311,313,314,321), Doré (bnf-bpt6k1044316d leaves 188,224,230,236), Schnorr (diebibelinbilder00schn even leaves 174,180,182,186, rotate -90), Roberts (leaves 192,195,198,201,204 vol1to2 rotate -90; 89,113 vol3to4). Films: Ten Commandments 1923 at 898/958/1318/1438/1678/1858/2038/2638 s, From the Manger to the Cross 1912 at 1138 s (clips.sh).
