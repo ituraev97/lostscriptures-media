@@ -1,0 +1,1 @@
+# Story 2026-12-24 13:00 reel: the two opposite sayings (Luke 11:23 / Matthew 12:30 vs Mark 9:38-41 / Luke 9:49-50). Slot branch media-reel-1300. Kokoro am_michael (atempo 1.15), 107.7 s, 63.2 MB, 52 shots (27 pictures + film). No media committed.
