@@ -1,0 +1,9 @@
+# Fact check, Zedekiah reel (2026-12-26 13:00)
+Verified online (Wikipedia pages Zedekiah, Siege of Jerusalem (587 BC), Nebuchadnezzar Chronicle, Jehucal, Gedaliah son of Pashhur, via curl; uasvbible.org Lachish letters page via WebFetch):
+- Nebuchadnezzar made Mattaniah king and renamed him Zedekiah (2 Kings 24:17). Babylonian Chronicle BM 21946: Jerusalem taken 2 Adar (16 March) 597 BC, "a king of his own choice" installed (the tablet does not name Zedekiah; reel says "That is Zedekiah", the usual reading).
+- Siege began 10th month of Zedekiah's 9th year, city broken in 4th month of 11th year (2 Kings 25:1-3; Jer 52:4-6) = about 18 months by the Bible's dates; reel says "about a year and a half". Fall dated 587 or 586 BC (not stated in the reel).
+- Flight by night through the gate between two walls, caught in the plains of Jericho, army scattered, brought to Riblah, sons killed before his eyes, eyes put out, bronze fetters, Babylon, prison until death (2 Kings 25:4-7; Jer 39:4-7; 52:7-11). "Eye to eye": Jer 32:4, 34:3. Ezekiel 12:13 quoted (KJV). Jer 38: Zedekiah fears officials / the Jews who defected, secret meeting. Bible texts quoted from memory (Bible Gateway/bible-api blocked): KJV wording hedged by the cross-check with Wikipedia summaries.
+- Jehucal (Yehukhal son of Shelemyahu) bulla (announced 2005) and Gedaliah son of Pashhur bulla (2008) found by Eilat Mazar in the City of David; named in Jer 38:1. Identification debated (common names) - reel says so.
+- Lachish Letter IV: "we are watching for the signals of Lachish... we cannot see Azekah", c. 588 BC; many read it as Azekah having fallen (Jer 34:7 names Lachish and Azekah). Reel hedges ("Many read it as").
+- Skeptic/believer line is general (some scholars suspect prophecies were edited after the events, e.g. the Ezekiel 12 oracle); no named scholar claimed.
+- Blinding handled non-graphically: "his sight was taken"; pictures show only implied/context plates.
