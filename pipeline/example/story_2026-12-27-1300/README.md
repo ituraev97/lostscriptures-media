@@ -1,0 +1,3 @@
+# Story 2026-12-27 13:00: Jehoiakim burns Jeremiah's scroll (Jeremiah 36). Slot branch media-reel-1300.
+Kokoro am_michael, atempo 1.08. Pipeline as story_2026-12-26-2000: script.py -> tts.py -> align.py -> mkall.py -> audio.py -> mix -> mkstory.py (patches previous Story.tsx) -> rend.sh -> ffmpeg re-encode crf 25 maxrate 6M (50 MB).
+Art: Doré Bible Gallery (dorbiblegaller00doruoft leaves 166,194,198,214,218), Tissot Old Testament (oldtestamentthre0002unse leaves 348,350,352), Roberts (8 Jerusalem views); film Intolerance 1916 (INTOLERANCE_201407 at 6300, 6900, 7740, 8460, 6120, 7080 s). No media committed.
